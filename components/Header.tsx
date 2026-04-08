@@ -2,9 +2,11 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Search, Heart, ShoppingBag, Menu, X, ChevronDown } from 'lucide-react'
 import { useCart } from '@/lib/cart'
 import { useFavorites } from '@/lib/favorites'
+import { client, urlFor } from '@/lib/sanity'
 
 type NavItem = {
   label: string;
@@ -29,6 +31,7 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
+  const [settings, setSettings] = useState<any>(null)
   const { totalItems, dispatch } = useCart()
   const { favorites } = useFavorites()
 
@@ -36,6 +39,19 @@ export default function Header() {
     const handleScroll = () => setScrolled(window.scrollY > 50)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      const data = await client.fetch(`
+        *[_type == "settings"][0] {
+          logo,
+          siteName
+        }
+      `)
+      setSettings(data)
+    }
+    fetchSettings()
   }, [])
 
   return (
@@ -58,12 +74,24 @@ export default function Header() {
 
             {/* Logo */}
             <Link href="/" className="flex flex-col items-center">
-              <span className="font-display text-2xl md:text-3xl font-light tracking-wider text-espresso leading-none">
-                Prêt à Porter
-              </span>
-              <span className="font-body text-[9px] tracking-[0.3em] uppercase text-taupe mt-0.5">
-                Votre Boutique En Ligne
-              </span>
+              {settings?.logo ? (
+                <Image
+                  src={urlFor(settings.logo).width(500).height(150).url()}
+                  alt={settings.logo.alt || settings.siteName || 'Logo'}
+                  width={250}
+                  height={75}
+                  className="h-16 md:h-20 w-auto object-contain"
+                />
+              ) : (
+                <>
+                  <span className="font-display text-2xl md:text-3xl font-light tracking-wider text-espresso leading-none uppercase">
+                    {settings?.siteName || 'Mariposa'}
+                  </span>
+                  <span className="font-body text-[9px] tracking-[0.3em] uppercase text-taupe mt-0.5">
+                    Prêt à Porter
+                  </span>
+                </>
+              )}
             </Link>
 
             {/* Desktop Nav */}

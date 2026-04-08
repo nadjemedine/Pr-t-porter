@@ -43,10 +43,19 @@ export const settingsSchema = defineType({
 
     defineField({
       name: 'logo',
-      title: 'Logo',
+      title: 'Logo du site',
       type: 'image',
       group: 'general',
       options: { hotspot: true },
+      description: 'Téléchargez le logo de votre site (PNG, SVG ou JPG avec fond transparent recommandé)',
+      fields: [
+        {
+          name: 'alt',
+          title: 'Texte alternatif',
+          type: 'string',
+          description: 'Description du logo pour l\'accessibilité',
+        },
+      ],
     }),
 
     defineField({
@@ -54,6 +63,7 @@ export const settingsSchema = defineType({
       title: 'Favicon',
       type: 'image',
       group: 'general',
+      description: 'Icône du navigateur (format ICO ou PNG, taille recommandée: 32x32 ou 64x64)',
     }),
 
     defineField({

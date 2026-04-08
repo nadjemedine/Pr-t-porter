@@ -27,7 +27,7 @@ export default async function HomePage() {
       {categories.length > 0 && (
         <section className="py-16 px-4 max-w-7xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="section-title">Nos Catégories</h2>
+            <h2 className="section-title">Achats Par Collection</h2>
             <div className="w-16 h-px bg-gold mx-auto mt-4" />
           </div>
           <CategoryGrid categories={categories} />

@@ -5,15 +5,15 @@
 @tailwind utilities;
 
 :root {
-  --cream: #F5F0EB;
-  --warm-beige: #E8DDD3;
-  --taupe: #B8A99A;
-  --deep-brown: #3D2B1F;
-  --espresso: #2C1810;
-  --gold: #C9A96E;
-  --gold-light: #E8C98A;
+  --cream: #FFFFFF;
+  --warm-beige: #F8F8F8;
+  --taupe: #4B5563;
+  --deep-brown: #111111;
+  --espresso: #000000;
+  --gold: #E6007E;
+  --gold-light: #FF69B4;
   --sage: #8B9E8B;
-  --blush: #E8C4B8;
+  --blush: #FCE7F3;
 }
 
 * {
@@ -68,7 +68,7 @@ body {
   }
 
   .product-card {
-    @apply bg-white overflow-hidden transition-all duration-500 hover:shadow-xl;
+    @apply bg-blush overflow-hidden transition-all duration-500 hover:shadow-xl;
   }
 
   .badge-new {
