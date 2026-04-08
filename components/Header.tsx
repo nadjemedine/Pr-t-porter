@@ -6,34 +6,16 @@ import { Search, Heart, ShoppingBag, Menu, X, ChevronDown } from 'lucide-react'
 import { useCart } from '@/lib/cart'
 import { useFavorites } from '@/lib/favorites'
 
-const navItems = [
+type NavItem = {
+  label: string;
+  href: string;
+  children?: { label: string; href: string; }[];
+};
+
+const navItems: NavItem[] = [
   {
     label: 'Nouveautés',
     href: '/nouveautes',
-  },
-  {
-    label: 'Chaussures',
-    href: '/categorie/chaussures',
-    children: [
-      { label: 'Escarpins', href: '/categorie/escarpins' },
-      { label: 'Mules', href: '/categorie/mules' },
-      { label: 'Ballerines', href: '/categorie/ballerines' },
-      { label: 'Sandales', href: '/categorie/sandales' },
-      { label: 'Bottes', href: '/categorie/bottes' },
-    ],
-  },
-  {
-    label: 'Sacs',
-    href: '/categorie/sacs',
-    children: [
-      { label: 'Sacs à Main', href: '/categorie/sacs-main' },
-      { label: 'Sacs Bandoulière', href: '/categorie/sacs-bandouliere' },
-      { label: 'Pochettes', href: '/categorie/pochettes' },
-    ],
-  },
-  {
-    label: 'Accessoires',
-    href: '/categorie/accessoires',
   },
   {
     label: 'Soldes',

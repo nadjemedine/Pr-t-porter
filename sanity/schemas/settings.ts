@@ -6,8 +6,6 @@ export const settingsSchema = defineType({
   title: 'Paramètres du site',
   type: 'document',
   icon: CogIcon,
-  // singleton — only one document of this type
-  __experimental_actions: ['update', 'publish'],
 
   groups: [
     { name: 'general', title: 'Général', default: true },
@@ -111,28 +109,7 @@ export const settingsSchema = defineType({
       group: 'contact',
     }),
 
-    defineField({
-      name: 'stores',
-      title: 'Nos Magasins',
-      type: 'array',
-      group: 'contact',
-      of: [
-        {
-          type: 'object',
-          name: 'store',
-          fields: [
-            { name: 'name', title: 'Nom', type: 'string' },
-            { name: 'address', title: 'Adresse', type: 'string' },
-            { name: 'wilaya', title: 'Wilaya', type: 'string' },
-            { name: 'phone', title: 'Téléphone', type: 'string' },
-            { name: 'hours', title: 'Horaires', type: 'string', description: 'Ex: Lun–Sam 9h–19h' },
-          ],
-          preview: {
-            select: { title: 'name', subtitle: 'wilaya' },
-          },
-        },
-      ],
-    }),
+
 
     // ─── SHIPPING ──────────────────────────────────────────────
     defineField({

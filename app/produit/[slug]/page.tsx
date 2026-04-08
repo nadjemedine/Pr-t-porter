@@ -27,7 +27,10 @@ async function getSimilarProducts(category: string) {
 }
 
 export default async function ProductPage({ params }: { params: { slug: string } }) {
-  const product = await client.fetch(PRODUCT_BY_SLUG_QUERY, { slug: params.slug }).catch(() => null)
+  const [product, legal] = await Promise.all([
+    client.fetch(PRODUCT_BY_SLUG_QUERY, { slug: params.slug }).catch(() => null),
+    client.fetch(`*[_type == "legal" && _id == "legalSettings"][0]`).catch(() => null)
+  ])
 
   if (!product) return notFound()
 
@@ -39,7 +42,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
   return (
     <div>
-      <ProductDetailClient product={product} />
+      <ProductDetailClient product={product} sizeGuide={legal?.sizeGuidePage} />
 
       {filteredSimilar.length > 0 && (
         <section className="py-16 bg-cream">

@@ -148,3 +148,26 @@ export const PROMO_BY_CODE_QUERY = `*[_type == "promo" && code == $code && isAct
   endDate,
   applicableCategories[]->{ _id, name, slug }
 }`
+
+export const PAGE_BY_SLUG_QUERY = `*[_type == "page" && slug.current == $slug][0] {
+  _id,
+  title,
+  slug,
+  content
+}`
+
+export const NAVIGATION_BY_SLUG_QUERY = `*[_type == "navigation" && slug.current == $slug][0] {
+  _id,
+  title,
+  "slug": slug.current,
+  items[]{
+    label,
+    href,
+    children[]{
+      label,
+      href
+    }
+  }
+}`
+
+export const LEGAL_SETTINGS_QUERY = `*[_type == "legal" && _id == "legalSettings"][0]`

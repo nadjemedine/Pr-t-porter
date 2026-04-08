@@ -5,12 +5,18 @@ import { bannerSchema } from './banner'
 import { promoSchema } from './promo'
 import { reviewSchema } from './review'
 import { settingsSchema } from './settings'
+import { pageSchema } from './page'
+import { navigationSchema } from './navigation'
+import { legalSchema } from './legal'
 
 // All schemas registered with Sanity Studio
 export const schemaTypes = [
   // Content
   productSchema,
   categorySchema,
+  pageSchema,
+  navigationSchema,
+  legalSchema,
 
   // Commerce
   orderSchema,
@@ -35,4 +41,7 @@ export {
   promoSchema,
   reviewSchema,
   settingsSchema,
+  pageSchema,
+  navigationSchema,
+  legalSchema,
 }

@@ -4,8 +4,8 @@ import StoreShell from '@/components/StoreShell'
 
 export const metadata: Metadata = {
   title: 'Prêt à Porter | Votre Boutique En Ligne',
-  description: 'Découvrez notre sélection élégante de chaussures et accessoires pour femme. Livraison rapide partout en Algérie.',
-  keywords: 'chaussures femme, escarpins, boutique en ligne, Algérie, mode',
+  description: 'Découvrez notre sélection élégante de prêt-à-porter pour femme. Livraison rapide partout en Algérie.',
+  keywords: 'prêt-à-porter femme, vêtements, boutique en ligne, Algérie, mode',
 }
 
 export default function RootLayout({

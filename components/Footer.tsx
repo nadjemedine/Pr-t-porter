@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="bg-espresso text-cream">
       {/* Main footer */}
       <div className="max-w-7xl mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {/* Brand */}
           <div>
             <div className="mb-6">
@@ -16,7 +16,7 @@ export default function Footer() {
               </p>
             </div>
             <p className="font-body text-xs text-cream/60 leading-relaxed mb-6">
-              Sélection élégante de chaussures et accessoires pour femme. 
+              Sélection élégante de prêt-à-porter pour femme. 
               Livraison rapide partout en Algérie.
             </p>
             <div className="flex gap-3">
@@ -37,9 +37,6 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { label: 'Nouveautés', href: '/nouveautes' },
-                { label: 'Chaussures', href: '/categorie/chaussures' },
-                { label: 'Sacs', href: '/categorie/sacs' },
-                { label: 'Accessoires', href: '/categorie/accessoires' },
                 { label: 'Soldes', href: '/soldes' },
               ].map((link) => (
                 <li key={link.label}>
@@ -72,34 +69,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
-          <div>
-            <h4 className="font-body text-xs tracking-widest uppercase text-taupe mb-5">Nos Magasins</h4>
-            <div className="space-y-4">
-              <div className="flex gap-3">
-                <MapPin size={14} className="text-gold flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-body text-xs text-cream/70">Magasin 1</p>
-                  <p className="font-body text-xs text-cream/50">Adresse à définir</p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <MapPin size={14} className="text-gold flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-body text-xs text-cream/70">Magasin 2</p>
-                  <p className="font-body text-xs text-cream/50">Adresse à définir</p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <Phone size={14} className="text-gold flex-shrink-0 mt-0.5" />
-                <p className="font-body text-xs text-cream/70">+213 XX XX XX XX</p>
-              </div>
-              <div className="flex gap-3">
-                <Mail size={14} className="text-gold flex-shrink-0 mt-0.5" />
-                <p className="font-body text-xs text-cream/70">contact@pretaporter.dz</p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 

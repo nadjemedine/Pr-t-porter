@@ -5,7 +5,7 @@ export const revalidate = 60
 
 export const metadata = {
   title: 'Tous les Produits | Prêt à Porter',
-  description: 'Découvrez toute notre collection de chaussures et accessoires pour femme.',
+  description: 'Découvrez toute notre collection de prêt-à-porter pour femme.',
 }
 
 export default async function ProduitsPage() {

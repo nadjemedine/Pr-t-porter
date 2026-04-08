@@ -44,6 +44,34 @@ export default defineConfig({
               ),
             S.divider(),
             S.listItem()
+              .title("📄 Pages d'information")
+              .child(
+                S.list()
+                  .title("Pages")
+                  .items([
+                    S.listItem()
+                      .title("Informations Générales")
+                      .icon(() => "ℹ️")
+                      .child(
+                        S.document()
+                          .schemaType('legal')
+                          .documentId('legalSettings')
+                          .title('Modifier les Informations')
+                      ),
+                    S.divider(),
+                    S.listItem()
+                      .title("Pages Personnalisées (Libre)")
+                      .child(S.documentTypeList('page').title('Pages Personnalisées'))
+                  ])
+              ),
+            S.divider(),
+            S.listItem()
+              .title("🧭 Menus & Navigation")
+              .child(
+                S.documentTypeList('navigation').title('Menus')
+              ),
+            S.divider(),
+            S.listItem()
               .title('⚙️ Paramètres du site')
               .child(
                 S.document()

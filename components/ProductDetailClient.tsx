@@ -7,6 +7,8 @@ import { useCart } from '@/lib/cart'
 import { useFavorites } from '@/lib/favorites'
 import { urlFor } from '@/lib/sanity'
 import Link from 'next/link'
+import { PortableText } from '@portabletext/react'
+import { X } from 'lucide-react'
 
 const COLOR_MAP: Record<string, string> = {
   noir: '#111111', black: '#111111',
@@ -19,13 +21,14 @@ const COLOR_MAP: Record<string, string> = {
   jaune: '#F4D03F',
 }
 
-export default function ProductDetailClient({ product }: { product: any }) {
+export default function ProductDetailClient({ product, sizeGuide }: { product: any; sizeGuide?: any }) {
   const [selectedColor, setSelectedColor] = useState(product.colors?.[0]?.label || '')
   const [selectedSize, setSelectedSize] = useState('')
   const [qty, setQty] = useState(1)
   const [currentImg, setCurrentImg] = useState(0)
   const [addedToCart, setAddedToCart] = useState(false)
   const [sizeError, setSizeError] = useState(false)
+  const [showSizeGuide, setShowSizeGuide] = useState(false)
   const { dispatch } = useCart()
   const { isFavorite, toggleFavorite } = useFavorites()
 
@@ -218,9 +221,12 @@ export default function ProductDetailClient({ product }: { product: any }) {
                 <p className={`font-body text-xs tracking-widest uppercase ${sizeError ? 'text-red-400' : 'text-taupe'}`}>
                   Pointure {sizeError && '— Veuillez sélectionner une taille'}
                 </p>
-                <Link href="/guide-tailles" className="font-body text-xs text-taupe underline hover:text-gold transition-colors">
+                <button 
+                  onClick={() => setShowSizeGuide(true)}
+                  className="font-body text-xs text-taupe underline hover:text-gold transition-colors"
+                >
                   Guide des tailles
-                </Link>
+                </button>
               </div>
               <div className="flex flex-wrap gap-2">
                 {product.sizes.map((size: string) => (
@@ -345,6 +351,41 @@ export default function ProductDetailClient({ product }: { product: any }) {
           </div>
         </div>
       </div>
+
+      {/* Size Guide Modal */}
+      {showSizeGuide && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+          <div className="absolute inset-0 bg-espresso/60 backdrop-blur-sm" onClick={() => setShowSizeGuide(false)} />
+          <div className="relative w-full max-w-2xl bg-white shadow-2xl animate-fade-up overflow-hidden rounded-sm">
+            <div className="flex items-center justify-between p-4 border-b border-warm-beige">
+              <h3 className="font-display text-xl text-espresso tracking-wide">Guide des Tailles</h3>
+              <button 
+                onClick={() => setShowSizeGuide(false)}
+                className="w-8 h-8 flex items-center justify-center text-espresso hover:bg-cream transition-colors rounded-full"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <div className="p-6 md:p-10 max-h-[70vh] overflow-y-auto font-body text-espresso/80 prose prose-stone max-w-none">
+              {sizeGuide ? (
+                <PortableText value={sizeGuide} />
+              ) : (
+                <div className="text-center py-10 opacity-60">
+                  <p>Le guide des tailles est en cours de mise à jour.</p>
+                </div>
+              )}
+            </div>
+            <div className="p-4 border-t border-warm-beige bg-cream/30 text-center">
+              <button 
+                onClick={() => setShowSizeGuide(false)}
+                className="btn-primary py-2 px-8 text-xs"
+              >
+                Fermer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

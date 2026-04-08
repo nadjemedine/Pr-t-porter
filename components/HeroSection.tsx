@@ -38,16 +38,13 @@ export default function HeroSection() {
             <em className="font-light italic text-taupe">à votre portée</em>
           </h1>
           <p className="font-body text-base text-taupe leading-relaxed mb-10 max-w-md animate-fade-up" style={{ animationDelay: '0.2s' }}>
-            Découvrez notre sélection raffinée de chaussures et accessoires pour femme,
+            Découvrez notre sélection raffinée de prêt-à-porter pour femme,
             livrés directement à votre porte partout en Algérie.
           </p>
           <div className="flex flex-wrap gap-4 animate-fade-up" style={{ animationDelay: '0.3s' }}>
             <Link href="/nouveautes" className="btn-primary inline-flex items-center gap-3">
               Découvrir la Collection
               <ArrowRight size={16} />
-            </Link>
-            <Link href="/categorie/chaussures" className="btn-outline">
-              Nos Chaussures
             </Link>
           </div>
         </div>
