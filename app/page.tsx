@@ -25,12 +25,14 @@ export default async function HomePage() {
 
       {/* Categories */}
       {categories.length > 0 && (
-        <section className="py-16 px-4 max-w-7xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="section-title">Achats Par Collection</h2>
-            <div className="w-16 h-px bg-gold mx-auto mt-4" />
+        <section className="py-16 bg-blush">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="text-center mb-10">
+              <h2 className="section-title">Top Les Categories</h2>
+              <div className="w-16 h-px bg-gold mx-auto mt-4" />
+            </div>
+            <CategoryGrid categories={categories} />
           </div>
-          <CategoryGrid categories={categories} />
         </section>
       )}
 
@@ -39,7 +41,6 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-end justify-between mb-10">
             <div>
-              <p className="font-body text-xs tracking-widest uppercase text-taupe mb-2">Collection</p>
               <h2 className="section-title">Nouveautés</h2>
             </div>
             <a href="/nouveautes" className="btn-outline hidden sm:block">
