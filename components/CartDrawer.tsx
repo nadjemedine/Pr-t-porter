@@ -11,7 +11,7 @@ export default function CartDrawer() {
   if (!state.isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50">
+    <div className="fixed inset-0 z-[60]">
       {/* Overlay */}
       <div
         className="absolute inset-0 bg-espresso/40 backdrop-blur-sm"

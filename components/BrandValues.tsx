@@ -1,15 +1,10 @@
-import { Truck, RefreshCw, Shield, Phone } from 'lucide-react'
+import { Truck, Shield, Phone } from 'lucide-react'
 
 const values = [
   {
     icon: Truck,
     title: 'Livraison Rapide',
     desc: 'Livraison dans toutes les wilayas d\'Algérie directement à votre porte.',
-  },
-  {
-    icon: RefreshCw,
-    title: 'Retours Gratuits',
-    desc: 'Retours acceptés sous 14 jours. Votre satisfaction est notre priorité.',
   },
   {
     icon: Shield,
@@ -27,7 +22,7 @@ export default function BrandValues() {
   return (
     <section className="py-16 bg-espresso text-cream">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {values.map((v) => {
             const Icon = v.icon
             return (

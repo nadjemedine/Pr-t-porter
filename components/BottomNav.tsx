@@ -23,7 +23,7 @@ export default function BottomNav() {
           className="flex flex-col items-center gap-1 text-espresso hover:text-gold transition-colors"
         >
           <Home size={22} />
-          <span className="text-[10px] tracking-wide font-body">الرئيسية</span>
+          <span className="text-[10px] tracking-wide font-body">Accueil</span>
         </Link>
 
         {/* Favorites - Middle */}
@@ -39,7 +39,7 @@ export default function BottomNav() {
               </span>
             )}
           </div>
-          <span className="text-[10px] tracking-wide font-body">المفضلة</span>
+          <span className="text-[10px] tracking-wide font-body">Favoris</span>
         </Link>
 
         {/* Cart - Right */}
@@ -55,7 +55,7 @@ export default function BottomNav() {
               </span>
             )}
           </div>
-          <span className="text-[10px] tracking-wide font-body">السلة</span>
+          <span className="text-[10px] tracking-wide font-body">Panier</span>
         </button>
       </div>
     </nav>

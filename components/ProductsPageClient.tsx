@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { SlidersHorizontal, ChevronDown, X } from 'lucide-react'
 import ProductCard from './ProductCard'
 
@@ -17,11 +18,19 @@ const SORT_OPTIONS = [
 ]
 
 export default function ProductsPageClient({ products, categories }: ProductsPageClientProps) {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all')
+  const searchParams = useSearchParams()
+  const initialCategory = searchParams.get('category') || 'all'
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory)
   const [sort, setSort] = useState('newest')
   const [showFilters, setShowFilters] = useState(false)
   const [inStockOnly, setInStockOnly] = useState(false)
   const [newOnly, setNewOnly] = useState(false)
+
+  // Update selection if URL changes
+  useEffect(() => {
+    const cat = searchParams.get('category')
+    if (cat) setSelectedCategory(cat)
+  }, [searchParams])
 
   const filtered = useMemo(() => {
     let result = [...products]

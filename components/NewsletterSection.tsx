@@ -23,7 +23,7 @@ export default function NewsletterSection() {
           Restez informée des nouveautés
         </h2>
         <p className="font-body text-sm text-taupe mb-8">
-          Inscrivez-vous pour recevoir nos nouvelles collections, offres exclusives et conseils mode.
+          Pour recevoir nos nouvelles collections, offres exclusives et conseils mode envoyer votre adresse email.
         </p>
 
         {sent ? (
@@ -41,7 +41,7 @@ export default function NewsletterSection() {
               className="input-field flex-1"
             />
             <button type="submit" className="btn-primary whitespace-nowrap px-5 flex items-center gap-2">
-              S'inscrire <ArrowRight size={14} />
+              Envoyer <ArrowRight size={14} />
             </button>
           </form>
         )}

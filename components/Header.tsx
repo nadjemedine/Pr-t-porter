@@ -14,7 +14,7 @@ type NavItem = {
   children?: { label: string; href: string; }[];
 };
 
-const navItems: NavItem[] = [
+const baseNavItems: NavItem[] = [
   {
     label: 'Nouveautés',
     href: '/nouveautes',
@@ -32,6 +32,7 @@ export default function Header() {
   const [searchQuery, setSearchQuery] = useState('')
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
   const [settings, setSettings] = useState<any>(null)
+  const [navItems, setNavItems] = useState<NavItem[]>(baseNavItems)
   const { totalItems, dispatch } = useCart()
   const { favorites } = useFavorites()
 
@@ -42,16 +43,37 @@ export default function Header() {
   }, [])
 
   useEffect(() => {
-    const fetchSettings = async () => {
-      const data = await client.fetch(`
+    const fetchData = async () => {
+      // Fetch settings
+      const settingsData = await client.fetch(`
         *[_type == "settings"][0] {
           logo,
           siteName
         }
       `)
-      setSettings(data)
+      setSettings(settingsData)
+
+      // Fetch categories for menu
+      const categories = await client.fetch(`
+        *[_type == "category" && isActive == true && !defined(parent)] | order(order asc) {
+          name,
+          "slug": slug.current
+        }
+      `)
+
+      if (categories && categories.length > 0) {
+        const categoryItem: NavItem = {
+          label: 'Categories',
+          href: '/produits',
+          children: categories.map((cat: any) => ({
+            label: cat.name,
+            href: `/produits?category=${cat.slug}`
+          }))
+        }
+        setNavItems([...baseNavItems, categoryItem])
+      }
     }
-    fetchSettings()
+    fetchData()
   }, [])
 
   return (
@@ -187,7 +209,7 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 md:hidden">
+        <div className="fixed inset-0 z-[60] md:hidden">
           <div className="absolute inset-0 bg-espresso/50" onClick={() => setMobileOpen(false)} />
           <div className="absolute left-0 top-0 h-full w-4/5 max-w-sm bg-cream animate-slide-in overflow-y-auto">
             <div className="flex items-center justify-between p-5 border-b border-warm-beige">
@@ -207,7 +229,7 @@ export default function Header() {
                     {item.label}
                   </Link>
                   {item.children && (
-                    <div className="pl-4 mt-1 space-y-1">
+                    <div className="pl-4 mt-1 space-y-1 mb-2">
                       {item.children.map((child) => (
                         <Link
                           key={child.label}

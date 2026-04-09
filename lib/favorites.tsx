@@ -12,23 +12,30 @@ const FavoritesContext = createContext<FavoritesContext | null>(null)
 
 export const FavoritesProvider = ({ children }: { children: React.ReactNode }) => {
   const [favorites, setFavorites] = useState<string[]>([])
+  const [loaded, setLoaded] = useState(false)
 
   // Load from localStorage on mount
   useEffect(() => {
-    const saved = localStorage.getItem('pret-a-porter-favorites')
-    if (saved) {
-      try {
-        setFavorites(JSON.parse(saved))
-      } catch (e) {
-        console.error('Failed to parse favorites', e)
+    try {
+      const saved = localStorage.getItem('mariposa-fav-v1')
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setFavorites(parsed)
+        }
       }
+    } catch (e) {
+      console.error('Error loading favorites:', e)
     }
+    setLoaded(true)
   }, [])
 
   // Save to localStorage on change
   useEffect(() => {
-    localStorage.setItem('pret-a-porter-favorites', JSON.stringify(favorites))
-  }, [favorites])
+    if (loaded) {
+      localStorage.setItem('mariposa-fav-v1', JSON.stringify(favorites))
+    }
+  }, [favorites, loaded])
 
   const toggleFavorite = (id: string) => {
     setFavorites(prev =>

@@ -83,6 +83,7 @@ const CartContext = createContext<{
 
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [state, dispatch] = useReducer(cartReducer, { items: [], isOpen: false })
+  const isInitialized = React.useRef(false)
 
   // Load from localStorage on mount
   useEffect(() => {
@@ -99,11 +100,14 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
         console.error('Failed to parse cart from localStorage', e)
       }
     }
+    isInitialized.current = true
   }, [])
 
   // Save to localStorage on change
   useEffect(() => {
-    localStorage.setItem('pret-a-porter-cart', JSON.stringify(state.items))
+    if (isInitialized.current) {
+      localStorage.setItem('pret-a-porter-cart', JSON.stringify(state.items))
+    }
   }, [state.items])
 
   const totalItems = state.items.reduce((sum, item) => sum + item.quantity, 0)
