@@ -170,7 +170,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           {/* Price */}
           <div className="flex items-center gap-2 mt-2">
             <span className="font-body text-base font-medium text-espresso">
-              {product.price.toLocaleString('fr-DZ')} DA
+              {product.price ? product.price.toLocaleString('fr-DZ') : '0'} DA
             </span>
             {product.comparePrice && product.comparePrice > product.price && (
               <span className="font-body text-xs text-taupe line-through">

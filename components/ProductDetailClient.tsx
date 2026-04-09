@@ -170,7 +170,7 @@ export default function ProductDetailClient({ product, sizeGuide }: { product: a
           {/* Price */}
           <div className="flex items-center gap-3 mb-6">
             <span className="font-body text-2xl font-medium text-espresso">
-              {product.price.toLocaleString('fr-DZ')} DA
+              {product.price ? product.price.toLocaleString('fr-DZ') : '0'} DA
             </span>
             {product.comparePrice && product.comparePrice > product.price && (
               <span className="font-body text-lg text-taupe line-through">

@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { client, PRODUCTS_QUERY, CATEGORIES_QUERY } from '@/lib/sanity'
 import ProductsPageClient from '@/components/ProductsPageClient'
 
@@ -14,5 +15,9 @@ export default async function ProduitsPage() {
     client.fetch(CATEGORIES_QUERY).catch(() => []),
   ])
 
-  return <ProductsPageClient products={products} categories={categories} />
+  return (
+    <Suspense fallback={<div>Chargement...</div>}>
+      <ProductsPageClient products={products} categories={categories} />
+    </Suspense>
+  )
 }

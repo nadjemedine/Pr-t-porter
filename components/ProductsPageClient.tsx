@@ -42,9 +42,9 @@ export default function ProductsPageClient({ products, categories }: ProductsPag
     if (newOnly) result = result.filter(p => p.isNew)
 
     switch (sort) {
-      case 'price-asc': result.sort((a, b) => a.price - b.price); break
-      case 'price-desc': result.sort((a, b) => b.price - a.price); break
-      case 'name': result.sort((a, b) => a.name.localeCompare(b.name)); break
+      case 'price-asc': result.sort((a, b) => (a.price || 0) - (b.price || 0)); break
+      case 'price-desc': result.sort((a, b) => (b.price || 0) - (a.price || 0)); break
+      case 'name': result.sort((a, b) => (a.name || '').localeCompare(b.name || '')); break
     }
 
     return result
