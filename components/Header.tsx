@@ -102,7 +102,7 @@ export default function Header() {
                   alt={settings.logo.alt || settings.siteName || 'Logo'}
                   width={250}
                   height={75}
-                  className="h-16 md:h-20 w-auto object-contain"
+                  className="h-10 md:h-20 w-auto object-contain"
                 />
               ) : (
                 <span className="font-display text-2xl md:text-3xl font-light tracking-wider text-espresso leading-none uppercase">
