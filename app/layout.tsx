@@ -3,8 +3,8 @@ import './globals.css'
 import StoreShell from '@/components/StoreShell'
 
 export const metadata: Metadata = {
-  title: 'Mariposa | Prêt à Porter Femme',
-  description: 'Découvrez notre sélection élégante de prêt-à-porter pour femme chez Mariposa. Livraison rapide partout en Algérie.',
+  title: 'Prêt à Porter | Mode Femme',
+  description: 'Découvrez notre sélection élégante de prêt-à-porter pour femme. Livraison rapide partout en Algérie.',
   keywords: 'prêt-à-porter femme, vêtements, boutique en ligne, Algérie, mode',
 }
 

@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { Search, Heart, ShoppingBag, Menu, X, ChevronDown } from 'lucide-react'
 import { useCart } from '@/lib/cart'
 import { useFavorites } from '@/lib/favorites'
-import { client, urlFor } from '@/lib/sanity'
+import { client, urlFor, SITE_SETTINGS_QUERY } from '@/lib/sanity'
 
 type NavItem = {
   label: string;
@@ -44,33 +44,41 @@ export default function Header() {
 
   useEffect(() => {
     const fetchData = async () => {
-      // Fetch settings
-      const settingsData = await client.fetch(`
-        *[_type == "settings"][0] {
-          logo,
-          siteName
-        }
-      `)
-      setSettings(settingsData)
+      try {
+        // Fetch settings - looking for both published and draft versions for immediate feedback
+        const settingsData = await client.fetch(`
+          *[_type == "settings" && _id in ["siteSettings", "drafts.siteSettings"]] | order(_updatedAt desc)[0] {
+            "logoUrl": logo.asset->url,
+            siteName
+          }
+        `, {}, { useCdn: false })
+        setSettings(settingsData)
+      } catch (error) {
+        console.error('Error fetching settings:', error)
+      }
 
-      // Fetch categories for menu
-      const categories = await client.fetch(`
-        *[_type == "category" && isActive == true && !defined(parent)] | order(order asc) {
-          name,
-          "slug": slug.current
-        }
-      `)
+      try {
+        // Fetch categories for menu
+        const categories = await client.fetch(`
+          *[_type == "category" && isActive == true && !defined(parent)] | order(order asc) {
+            name,
+            "slug": slug.current
+          }
+        `)
 
-      if (categories && categories.length > 0) {
-        const categoryItem: NavItem = {
-          label: 'Categories',
-          href: '/produits',
-          children: categories.map((cat: any) => ({
-            label: cat.name,
-            href: `/produits?category=${cat.slug}`
-          }))
+        if (categories && categories.length > 0) {
+          const categoryItem: NavItem = {
+            label: 'Categories',
+            href: '/produits',
+            children: categories.map((cat: any) => ({
+              label: cat.name,
+              href: `/produits?category=${cat.slug}`
+            }))
+          }
+          setNavItems([...baseNavItems, categoryItem])
         }
-        setNavItems([...baseNavItems, categoryItem])
+      } catch (error) {
+        console.error('Error fetching categories:', error)
       }
     }
     fetchData()
@@ -84,7 +92,7 @@ export default function Header() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-16 md:h-20">
+          <div className="flex items-center justify-between h-20 md:h-32">
             {/* Mobile menu button */}
             <button
               className="md:hidden text-espresso"
@@ -96,19 +104,14 @@ export default function Header() {
 
             {/* Logo */}
             <Link href="/" className="flex items-center mt-2">
-              {settings?.logo ? (
-                <Image
-                  src={urlFor(settings.logo).width(500).height(150).url()}
-                  alt={settings.logo.alt || settings.siteName || 'Logo'}
-                  width={250}
-                  height={75}
-                  className="h-10 md:h-20 w-auto object-contain"
-                />
-              ) : (
-                <span className="font-display text-2xl md:text-3xl font-light tracking-wider text-espresso leading-none uppercase">
-                  {settings?.siteName || ''}
-                </span>
-              )}
+              <Image
+                src="/logo.png"
+                alt={settings?.siteName || 'Logo'}
+                width={400}
+                height={120}
+                priority
+                className="h-14 md:h-24 w-auto object-contain"
+              />
             </Link>
 
             {/* Desktop Nav */}

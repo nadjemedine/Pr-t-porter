@@ -4,20 +4,24 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Instagram, Facebook, MapPin, Phone, Mail } from 'lucide-react'
-import { client, urlFor } from '@/lib/sanity'
+import { client, urlFor, SITE_SETTINGS_QUERY } from '@/lib/sanity'
 
 export default function Footer() {
   const [settings, setSettings] = useState<any>(null)
 
   useEffect(() => {
     const fetchSettings = async () => {
-      const data = await client.fetch(`
-        *[_type == "settings"][0] {
-          logo,
-          siteName
-        }
-      `)
-      setSettings(data)
+      try {
+        const data = await client.fetch(`
+          *[_type == "settings" && _id in ["siteSettings", "drafts.siteSettings"]] | order(_updatedAt desc)[0] {
+            "logoUrl": logo.asset->url,
+            siteName
+          }
+        `, {}, { useCdn: false })
+        setSettings(data)
+      } catch (error) {
+        console.error('Error fetching footer settings:', error)
+      }
     }
     fetchSettings()
   }, [])
@@ -30,19 +34,13 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="mb-6">
-              {settings?.logo ? (
-                <Image
-                  src={urlFor(settings.logo).width(300).height(100).url()}
-                  alt={settings.logo.alt || settings.siteName || 'Logo'}
-                  width={180}
-                  height={60}
-                  className="h-14 w-auto object-contain"
-                />
-              ) : (
-                <h3 className="font-display text-2xl font-light tracking-wider uppercase">
-                  {settings?.siteName || ''}
-                </h3>
-              )}
+              <Image
+                src="/logo.png"
+                alt={settings?.siteName || 'Logo'}
+                width={200}
+                height={80}
+                className="h-20 w-auto object-contain"
+              />
             </div>
             <p className="font-body text-xs font-medium text-espresso/60 leading-relaxed mb-6">
               Sélection élégante de prêt-à-porter pour femme. 
@@ -105,7 +103,7 @@ export default function Footer() {
       <div className="border-t border-espresso/10">
         <div className="max-w-7xl mx-auto px-4 py-4 pb-24 md:pb-20 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="font-body text-sm font-bold text-espresso/60 tracking-wide">
-            © {new Date().getFullYear()} Mariposa. Tous droits réservés.
+            © {new Date().getFullYear()} Prêt à Porter. Tous droits réservés.
           </p>
           <p className="font-body text-sm font-bold text-espresso/60 tracking-wide">
             Powered By <a href="https://developpement.online" target="_blank" rel="noopener noreferrer" className="text-deep-brown hover:text-gold transition-colors">Developpement.online</a>

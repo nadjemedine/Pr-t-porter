@@ -19,18 +19,18 @@ export default function CategoryGrid({ categories }: { categories: any[] }) {
     if (cats.length === 0) return null
     
     return (
-      <div className="mb-6">
-        <h3 className="font-body text-sm font-medium text-espresso/60 tracking-wider uppercase mb-3 px-1">
+      <div className="mb-4">
+        <h3 className="font-body text-[11px] font-medium text-espresso/50 tracking-[0.2em] uppercase mb-2 px-1">
           {title}
         </h3>
-        <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory">
+        <div className="flex gap-3 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory">
           {cats.map((cat) => {
             const imageUrl = cat.image ? urlFor(cat.image).width(300).height(350).url() : null
             return (
               <Link
                 key={cat._id}
                 href={`/categorie/${cat.slug?.current || cat._id}`}
-                className="group relative flex-shrink-0 w-48 md:w-56 aspect-[3/4] overflow-hidden bg-warm-beige rounded-lg snap-start"
+                className="group relative flex-shrink-0 w-28 md:w-36 aspect-[4/5] overflow-hidden bg-warm-beige rounded-md snap-start"
               >
                 {imageUrl ? (
                   <Image
@@ -43,10 +43,10 @@ export default function CategoryGrid({ categories }: { categories: any[] }) {
                   <div className="w-full h-full bg-gradient-to-br from-warm-beige to-taupe/20" />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-espresso/60 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-4">
-                  <p className="font-display text-lg text-cream font-light">{cat.name}</p>
-                  <p className="font-body text-xs text-cream/70 tracking-widest uppercase mt-1 group-hover:text-gold transition-colors">
-                    Découvrir →
+                <div className="absolute bottom-0 left-0 right-0 p-2">
+                  <p className="font-display text-sm md:text-base text-cream font-light truncate">{cat.name}</p>
+                  <p className="font-body text-[9px] text-cream/70 tracking-widest uppercase mt-0.5 group-hover:text-gold transition-colors">
+                    VOIR →
                   </p>
                 </div>
               </Link>
