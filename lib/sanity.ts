@@ -91,20 +91,18 @@ export const NEW_PRODUCTS_QUERY = `*[_type == "product" && isNew == true] | orde
 
 // ── Additional queries for new schemas ─────────────────────────────────────
 
-export const BANNERS_QUERY = `*[_type == "banner" && isActive == true] | order(order asc) {
+export const BANNERS_QUERY = `*[_type == "banner" && isActive == true] {
   _id,
-  title,
-  subtitle,
-  description,
-  image,
-  imageMobile,
-  ctaLabel,
-  ctaLink,
-  ctaSecondaryLabel,
-  ctaSecondaryLink,
-  badge,
-  startDate,
-  endDate
+  slides[] {
+    title,
+    subtitle,
+    image,
+    imageMobile,
+    ctaLabel,
+    ctaLink
+  },
+  autoPlay,
+  interval
 }`
 
 export const REVIEWS_BY_PRODUCT_QUERY = `*[_type == "review" && product._ref == $productId && isApproved == true] | order(createdAt desc) {

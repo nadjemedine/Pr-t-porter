@@ -1,4 +1,4 @@
-import { client, FEATURED_PRODUCTS_QUERY, NEW_PRODUCTS_QUERY, CATEGORIES_QUERY } from '@/lib/sanity'
+import { client, FEATURED_PRODUCTS_QUERY, NEW_PRODUCTS_QUERY, CATEGORIES_QUERY, BANNERS_QUERY } from '@/lib/sanity'
 import HeroSection from '@/components/HeroSection'
 import ProductGrid from '@/components/ProductGrid'
 import CategoryGrid from '@/components/CategoryGrid'
@@ -8,20 +8,22 @@ import NewsletterSection from '@/components/NewsletterSection'
 export const revalidate = 60
 
 async function getData() {
-  const [featured, newProducts, categories] = await Promise.all([
+  const [featured, newProducts, categories, banners] = await Promise.all([
     client.fetch(FEATURED_PRODUCTS_QUERY).catch(() => []),
     client.fetch(NEW_PRODUCTS_QUERY).catch(() => []),
     client.fetch(CATEGORIES_QUERY).catch(() => []),
+    client.fetch(BANNERS_QUERY).catch(() => []),
   ])
-  return { featured, newProducts, categories }
+  return { featured, newProducts, categories, banners }
 }
 
 export default async function HomePage() {
-  const { featured, newProducts, categories } = await getData()
+  const { featured, newProducts, categories, banners } = await getData()
+  const mainBanner = banners?.[0]
 
   return (
     <div>
-      <HeroSection />
+      <HeroSection banner={mainBanner} />
 
       {/* Categories */}
       {categories.length > 0 && (

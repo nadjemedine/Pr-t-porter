@@ -3,83 +3,107 @@ import { ImageIcon } from '@sanity/icons'
 
 export const bannerSchema = defineType({
   name: 'banner',
-  title: 'Bannière Hero',
+  title: 'Bannière Hero (Slider)',
   type: 'document',
   icon: ImageIcon,
 
   fields: [
     defineField({
-      name: 'title',
-      title: 'Titre principal',
-      type: 'string',
-      validation: Rule => Rule.required(),
-    }),
-
-    defineField({
-      name: 'subtitle',
-      title: 'Sous-titre / Accroche',
-      type: 'string',
-    }),
-
-    defineField({
-      name: 'description',
-      title: 'Description',
-      type: 'text',
-      rows: 3,
-    }),
-
-    defineField({
-      name: 'image',
-      title: 'Image de fond',
-      type: 'image',
-      options: { hotspot: true },
-      fields: [
-        defineField({
-          name: 'alt',
-          title: 'Texte alternatif',
-          type: 'string',
-        }),
+      name: 'slides',
+      title: 'Slides du Banner',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          name: 'slide',
+          fields: [
+            defineField({
+              name: 'title',
+              title: 'Titre principal',
+              type: 'string',
+              validation: Rule => Rule.required(),
+            }),
+            defineField({
+              name: 'subtitle',
+              title: 'Sous-titre / Accroche',
+              type: 'text',
+              rows: 2,
+            }),
+            defineField({
+              name: 'image',
+              title: 'Image de fond (Desktop)',
+              type: 'image',
+              options: { hotspot: true },
+              fields: [
+                defineField({
+                  name: 'alt',
+                  title: 'Texte alternatif',
+                  type: 'string',
+                }),
+              ],
+              validation: Rule => Rule.required(),
+            }),
+            defineField({
+              name: 'imageMobile',
+              title: 'Image de fond (Mobile)',
+              type: 'image',
+              options: { hotspot: true },
+              fields: [
+                defineField({
+                  name: 'alt',
+                  title: 'Texte alternatif',
+                  type: 'string',
+                }),
+              ],
+              description: 'Image optimisée pour mobile (optionnel)',
+            }),
+            defineField({
+              name: 'ctaLabel',
+              title: 'Texte du bouton',
+              type: 'string',
+              initialValue: 'Découvrir',
+            }),
+            defineField({
+              name: 'ctaLink',
+              title: 'Lien du bouton',
+              type: 'string',
+              initialValue: '/produits',
+            }),
+          ],
+          preview: {
+            select: {
+              title: 'title',
+              subtitle: 'subtitle',
+              media: 'image',
+            },
+            prepare({ title, subtitle, media }) {
+              return {
+                title,
+                subtitle,
+                media,
+              }
+            },
+          },
+        },
       ],
-      validation: Rule => Rule.required(),
+      validation: Rule => Rule.min(1).required(),
     }),
 
     defineField({
-      name: 'imageMobile',
-      title: 'Image mobile (optionnel)',
-      type: 'image',
-      options: { hotspot: true },
+      name: 'autoPlay',
+      title: 'Défilement automatique',
+      type: 'boolean',
+      initialValue: true,
+      description: 'Activer le défilement automatique des slides',
     }),
 
     defineField({
-      name: 'ctaLabel',
-      title: 'Texte du bouton principal',
-      type: 'string',
-      description: 'Ex: Découvrir la Collection',
-    }),
-
-    defineField({
-      name: 'ctaLink',
-      title: 'Lien du bouton principal',
-      type: 'string',
-      description: 'Ex: /nouveautes ou /categorie/escarpins',
-    }),
-
-    defineField({
-      name: 'ctaSecondaryLabel',
-      title: 'Texte du bouton secondaire',
-      type: 'string',
-    }),
-
-    defineField({
-      name: 'ctaSecondaryLink',
-      title: 'Lien du bouton secondaire',
-      type: 'string',
-    }),
-
-    defineField({
-      name: 'badge',
-      title: 'Badge (ex: Nouvelle Collection)',
-      type: 'string',
+      name: 'interval',
+      title: 'Intervalle de défilement (secondes)',
+      type: 'number',
+      initialValue: 5,
+      description: 'Durée d\'affichage de chaque slide en secondes',
+      hidden: ({ parent }) => !parent?.autoPlay,
     }),
 
     defineField({
@@ -88,49 +112,18 @@ export const bannerSchema = defineType({
       type: 'boolean',
       initialValue: true,
     }),
-
-    defineField({
-      name: 'order',
-      title: 'Ordre d\'affichage',
-      type: 'number',
-      initialValue: 0,
-    }),
-
-    defineField({
-      name: 'startDate',
-      title: 'Date de début',
-      type: 'datetime',
-      description: 'Laisser vide pour afficher immédiatement',
-    }),
-
-    defineField({
-      name: 'endDate',
-      title: 'Date de fin',
-      type: 'datetime',
-      description: 'Laisser vide pour afficher indéfiniment',
-    }),
   ],
 
   preview: {
     select: {
-      title: 'title',
-      media: 'image',
+      slides: 'slides',
       isActive: 'isActive',
     },
-    prepare({ title, media, isActive }) {
+    prepare({ slides, isActive }) {
       return {
-        title,
-        subtitle: isActive ? '🟢 Active' : '🔴 Inactive',
-        media,
+        title: `Hero Slider (${slides?.length || 0} slides)`,
+        subtitle: `${isActive ? '🟢' : '🔴'} ${slides?.length || 0} slide(s)`,
       }
     },
   },
-
-  orderings: [
-    {
-      title: 'Ordre d\'affichage',
-      name: 'orderAsc',
-      by: [{ field: 'order', direction: 'asc' }],
-    },
-  ],
 })
