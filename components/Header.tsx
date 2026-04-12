@@ -95,7 +95,7 @@ export default function Header() {
             </button>
 
             {/* Logo */}
-            <Link href="/" className="flex items-center">
+            <Link href="/" className="flex items-center mt-2">
               {settings?.logo ? (
                 <Image
                   src={urlFor(settings.logo).width(500).height(150).url()}
@@ -105,14 +105,9 @@ export default function Header() {
                   className="h-16 md:h-20 w-auto object-contain"
                 />
               ) : (
-                <div className="flex flex-col items-center">
-                  <span className="font-display text-2xl md:text-3xl font-light tracking-wider text-espresso leading-none uppercase">
-                    {settings?.siteName || 'Mariposa'}
-                  </span>
-                  <span className="font-body text-[9px] tracking-[0.3em] uppercase text-taupe mt-0.5">
-                    Prêt à Porter
-                  </span>
-                </div>
+                <span className="font-display text-2xl md:text-3xl font-light tracking-wider text-espresso leading-none uppercase">
+                  {settings?.siteName || ''}
+                </span>
               )}
             </Link>
 

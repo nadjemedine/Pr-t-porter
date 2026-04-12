@@ -39,14 +39,9 @@ export default function Footer() {
                   className="h-14 w-auto object-contain"
                 />
               ) : (
-                <>
-                  <h3 className="font-display text-2xl font-light tracking-wider uppercase">
-                    {settings?.siteName || 'Mariposa'}
-                  </h3>
-                  <p className="font-body text-[10px] tracking-[0.3em] uppercase text-taupe mt-0.5">
-                    Prêt à Porter
-                  </p>
-                </>
+                <h3 className="font-display text-2xl font-light tracking-wider uppercase">
+                  {settings?.siteName || ''}
+                </h3>
               )}
             </div>
             <p className="font-body text-xs font-medium text-espresso/60 leading-relaxed mb-6">
